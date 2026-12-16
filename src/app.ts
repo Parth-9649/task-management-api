@@ -1,5 +1,6 @@
 import express from "express";
 import userRoutes from "./routes/userRoutes";
+import { errorMiddleware } from "./middleware/errorMiddleware";
 
 const app = express();
 
@@ -15,5 +16,6 @@ app.get("/", (req, res) => {
 });
 
 app.use("/users", userRoutes);
+app.use(errorMiddleware);
 
 export default app;
