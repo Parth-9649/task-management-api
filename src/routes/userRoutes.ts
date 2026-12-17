@@ -1,6 +1,4 @@
 import { Router } from "express";
-import type { Request, Response } from "express";
-import pool from "../config/db";
 import { getAllUsers, getUserById } from "../controllers/userControllers";
 import { addUser,updateUserById, deleteUserById } from "../controllers/userControllers";
 
