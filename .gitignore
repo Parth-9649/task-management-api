@@ -28,3 +28,6 @@ Thumbs.db
 .claude/
 .windsurf/
 skills-lock.json
+
+# Local administrative scripts
+scripts/
