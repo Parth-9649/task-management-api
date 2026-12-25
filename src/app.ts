@@ -4,6 +4,8 @@ import { errorMiddleware } from "./middleware/errorMiddleware";
 import authRouter from "./routes/authRoutes";
 import taskRouter from "./routes/taskRoutes";
 import { AppError } from "./utils/appError";
+import swaggerUi from "swagger-ui-express";
+import { swaggerDocument } from "../src/docs/openapi";
 
 const app = express();
 
@@ -28,6 +30,13 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRouter);
 app.use("/api/users", userRoutes);
 app.use("/api/tasks", taskRouter);
+
+// Swagger API documentation
+app.use(
+    "/api-docs",
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerDocument)
+);
 
 // Handle unknown routes
 app.use((req, res, next) => {
