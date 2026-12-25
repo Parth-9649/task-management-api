@@ -1,8 +1,18 @@
 import { User, UserInput } from "../types/userTypes";
 import prisma from "../config/prisma";
 
+const safeUserSelect = {
+    id: true,
+    name: true,
+    age: true,
+    course: true,
+    email: true,
+    role: true
+};
+
 export async function fetchAllUsers(): Promise<User[]> {
     return prisma.user.findMany({
+        select: safeUserSelect,
         orderBy: {
             id: "asc"
         }
@@ -11,9 +21,8 @@ export async function fetchAllUsers(): Promise<User[]> {
 
 export async function fetchUserById(id: number): Promise<User | null> {
     return prisma.user.findUnique({
-        where: {
-            id: id
-        }
+        where: { id },
+        select: safeUserSelect
     });
 }
 
@@ -25,7 +34,8 @@ export async function createUser(user: UserInput): Promise<User> {
             name,
             age,
             course
-        }
+        },
+        select: safeUserSelect
     });
 }
 
@@ -36,7 +46,8 @@ export async function updateUser(
     const { name, age, course } = user;
 
     const existingUser = await prisma.user.findUnique({
-        where: { id }
+        where: { id },
+        select: { id: true }
     });
 
     if (!existingUser) {
@@ -49,15 +60,14 @@ export async function updateUser(
             name,
             age,
             course
-        }
+        },
+        select: safeUserSelect
     });
 }
 
 export async function deleteUser(id: number): Promise<boolean> {
     const result = await prisma.user.deleteMany({
-        where: {
-            id
-        }
+        where: { id }
     });
 
     return result.count > 0;

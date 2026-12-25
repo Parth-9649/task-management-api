@@ -4,8 +4,10 @@ export class AppError extends Error {
     constructor(statusCode: number, message: string) {
         super(message);
 
-        this.statusCode = statusCode;
         this.name = "AppError";
+        this.statusCode = statusCode;
+
+        Object.setPrototypeOf(this, new.target.prototype);
 
         Error.captureStackTrace(this, this.constructor);
     }

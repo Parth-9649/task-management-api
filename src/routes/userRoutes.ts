@@ -1,37 +1,20 @@
 import { Router } from "express";
-import { getAllUsers, getUserById } from "../controllers/userControllers";
-import { addUser,updateUserById, deleteUserById } from "../controllers/userControllers";
+
+import {
+    getAllUsers,
+    getUserById,
+    addUser,
+    updateUserById,
+    deleteUserById
+} from "../controllers/userControllers";
+
+import { authenticate } from "../middleware/authMiddleware";
+import { authorize } from "../middleware/authorizationMiddleware";
 
 const router = Router();
 
-interface User {
-    id: number;
-    name: string;
-    age: number;
-    course: string;
-}
-
-interface UserInput {
-    name: string;
-    age: number;
-    course: string;
-}
-
-function getValidUserId(id: string): number | null {
-    const userId = Number(id);
-
-    if (!Number.isInteger(userId) || userId <= 0) {
-        return null;
-    }
-
-    return userId;
-}
-
-// GET all users
-router.get("/", getAllUsers);
-
-// GET one user
-router.get("/:id", getUserById);
+// All user management routes require ADMIN access
+router.use(authenticate, authorize("ADMIN"));
 
 // CREATE a user
 router.post("/", addUser);
@@ -42,5 +25,10 @@ router.put("/:id", updateUserById);
 // DELETE a user
 router.delete("/:id", deleteUserById);
 
-    
+// GET all users
+router.get("/", getAllUsers);
+
+// GET one user
+router.get("/:id", getUserById);
+
 export default router;
